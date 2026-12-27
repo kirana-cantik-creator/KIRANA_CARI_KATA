@@ -29,3 +29,4 @@ line{stroke-width:.72;stroke-linecap:round;opacity:.42}
 .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:8;animation:fall 1.8s forwards}@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
 .search{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:2px solid #e83e8c;font:inherit}
 .scene{font-size:54px;letter-spacing:8px}textarea{resize:vertical}a{color:#e83e8c;font-size:22px;font-weight:700}
+#words li:not(.ok){width:100%;border-radius:12px;font-size:14px;padding:4px 12px}

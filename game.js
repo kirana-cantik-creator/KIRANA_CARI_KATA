@@ -83,7 +83,7 @@ function win(){
  sfx.win();
  if(G.mode==='attack'){G.p=makePuzzle(6,5,Math.random()*CATS.length|0,Math.random()*1e9|0);G.done=[];G.sec+=15;draw();return toast('Papan baru, +15 detik')}
  clearInterval(timer);
- const limit=G.p.words.length*20,star=Math.max(1,3-(G.hints>0)-(G.sec>limit));
+ const limit=G.p.words.length*45,star=Math.max(1,3-(G.hints>0)-(G.sec>limit));
  let coin=0;const{mode,n,sec}=G;
  if(mode==='daily'){if(S.daily!==today()){S.daily=today();coin=G.info.reward}}
  else{if(!S.stars[n]){coin=G.info.reward;S.wins++}S.stars[n]=Math.max(S.stars[n]||0,star);S.best[n]=Math.min(S.best[n]||1e9,sec);S.level=Math.max(S.level,n+1)}
@@ -100,7 +100,7 @@ function hint(type,cost){
  if(type===4)return found(k,cells);
  const show=type===1?[cells[0]]:type===2?[cells[0],cells[cells.length-1]]:cells;
  show.forEach(i=>{el[i].classList.add('hint');setTimeout(()=>el[i]&&el[i].classList.remove('hint'),2500)});
- toast('Petunjuk untuk '+G.p.words[k].word);
+ toast('Petunjuk ditandai di papan');
 }
 function shuffle(){
  const used=new Set(G.p.words.flatMap(w=>w.cells)),el=$('#board').children;
